@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import { ReadingListProvider } from './context/ReadingListContext';
+import { ReadingListProvider } from './context/ReadingListProvider';
 
 import HomePage from './pages/HomePage';
 import BookDetail from './pages/BookDetail';

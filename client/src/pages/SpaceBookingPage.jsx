@@ -1,6 +1,8 @@
 import { useState } from 'react';
 
 function SpaceBookingPage() {
+  const [today] = useState(() => new Date().toISOString().split('T')[0]);
+
   const [formData, setFormData] = useState({
     space: '',
     date: '',
@@ -40,7 +42,6 @@ function SpaceBookingPage() {
       </h1>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-
         <div>
           <label htmlFor="space" className="mb-2 block font-medium">
             Select a space
@@ -72,7 +73,7 @@ function SpaceBookingPage() {
             name="date"
             value={formData.date}
             onChange={handleChange}
-            min={new Date().toISOString().split('T')[0]}
+            min={today}
             required
             className="w-full rounded-lg border p-3"
           />
@@ -110,17 +111,18 @@ function SpaceBookingPage() {
           />
         </div>
 
-        {message && (
-          <p className="text-sm text-blue-600">{message}</p>
-        )}
-
         <button
           type="submit"
-          className="w-full rounded-lg bg-blue-600 p-3 text-white hover:bg-blue-700"
+          className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700"
         >
           Submit Booking
         </button>
 
+        {message && (
+          <p className="text-center text-sm font-medium" role="status">
+            {message}
+          </p>
+        )}
       </form>
     </main>
   );

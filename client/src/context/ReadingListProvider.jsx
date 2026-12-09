@@ -1,12 +1,5 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useReducer,
-} from 'react';
-
-// Create a context
-const ReadingListContext = createContext(null);
+import { useEffect, useReducer } from 'react';
+import ReadingListContext from './ReadingListContext';
 
 // Restore previously saved books
 function getInitialState() {
@@ -96,17 +89,4 @@ export function ReadingListProvider({ children }) {
       {children}
     </ReadingListContext.Provider>
   );
-}
-
-// Custom hook for consuming the context
-export function useReadingList() {
-  const context = useContext(ReadingListContext);
-
-  if (!context) {
-    throw new Error(
-      'useReadingList must be used inside ReadingListProvider'
-    );
-  }
-
-  return context;
 }
